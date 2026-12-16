@@ -32,8 +32,18 @@
         </div>
     </center>
     <script>
-        Highcharts.AST.allowedAttributes.push('data-cmd_id');
-        Highcharts.AST.allowedAttributes.push('data-type');
+        ['data-cmd_id', 'data-type'].forEach(function(attr) {
+          if (Highcharts.AST.allowedAttributes.indexOf(attr) === -1) {
+            Highcharts.AST.allowedAttributes.push(attr);
+          }
+        });
+        /* Détruit les graphiques energy3 orphelins (widget ré-affiché) pour éviter les fuites mémoire */
+        Highcharts.charts.forEach(function(chart) {
+          if (chart && chart.renderTo && chart.renderTo.id && chart.renderTo.id.indexOf('eqLogic-energy3-') === 0
+            && (!document.body.contains(chart.renderTo) || chart.renderTo.id === 'eqLogic-energy3-#id#')) {
+            chart.destroy();
+          }
+        });
         Highcharts.chart('eqLogic-energy3-#id#', {
          chart: {
              spacingTop: 0,

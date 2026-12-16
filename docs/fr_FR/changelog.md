@@ -6,6 +6,10 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 16/12/2026
+
+- Correction d'une fuite mémoire du widget : le graphique est désormais détruit avant d'être recréé ([#23](https://github.com/jeedom/plugin-energy3/issues/23))
+
 # 07/01/2026
 
 - Correction d'un bug en cas de mauvaise configuration du plugin
